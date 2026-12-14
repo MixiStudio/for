@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You — Vintage Burgundy Romantic Flipbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=Pinyon+Script&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="intro-blur-veil" class="intro-blur-veil" aria-hidden="true"></div>
+  <div class="damask-bg"></div>
+  <div id="particles-layer"></div>
+
+  <!-- Corner Burgundy Flowers & Floral Trim -->
+  <img decoding="async" src="assets/images/corner-flower.png" alt="Bunga Pojok Kiri Atas" class="corner-flower corner-flower-tl w-40 sm:w-52 md:w-64 h-auto" />
+  <img decoding="async" src="assets/images/corner-flower.png" alt="Bunga Pojok Kanan Bawah" class="corner-flower corner-flower-br w-40 sm:w-52 md:w-64 h-auto" />
+  <img decoding="async" src="assets/images/corner-flower.png" alt="Bunga Pojok Kiri Bawah" class="corner-flower corner-flower-bl w-28 sm:w-36 md:w-44 h-auto" />
+  <div class="floral-trim-top" aria-hidden="true"></div>
+  <div class="floral-trim-bottom" aria-hidden="true"></div>
+
+
+
+  <!-- STAGE 1: PRESS THE ENVELOPE -->
+  <section id="stage-envelope" class="stage active visible entrance-focus">
+    <div id="envelope-header" class="text-center mb-10 transition-all duration-700">
+      <p class="uppercase tracking-[0.28em] text-[11px] text-[#f0d78c] mb-2">A Special Keepsake For You</p>
+      <h1 class="font-script text-5xl sm:text-7xl text-[#f6efe4] drop-shadow-lg">Press the Envelope</h1>
+    </div>
+
+    <div id="envelope-scene" class="envelope-scene relative flex flex-col items-center justify-center my-2">
+      <!-- Left & Right Polaroids that glide out smoothly when opened -->
+      <div class="hidden sm:flex items-center justify-center gap-6 pointer-events-none absolute -inset-x-48 top-0">
+        <div id="env-polaroid-left" class="reveal-polaroid from-left polaroid w-36 pointer-events-auto">
+          <img decoding="async" src="assets/images/mawar.jpg" alt="Mawar" class="w-full h-32 object-cover rounded-sm" />
+          <p class="font-handwriting text-center text-sm mt-1.5 text-[#3d171d]">For my favorite</p>
+        </div>
+        <div class="w-80"></div>
+        <div id="env-polaroid-right" class="reveal-polaroid from-right polaroid w-36 pointer-events-auto">
+          <img decoding="async" src="assets/images/sunset.jpg" alt="Sunset" class="w-full h-32 object-cover rounded-sm" />
+          <p class="font-handwriting text-center text-sm mt-1.5 text-[#3d171d]">Always us ♥</p>
+        </div>
+      </div>
+
+      <!-- Gentle breathing container for idle envelope -->
+      <div id="envelope-breathe" class="breathe-idle">
+        <div id="envelope-trigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="Buka amplop">
+          <div class="envelope-body">
+            <div class="envelope-pocket-left"></div>
+            <div class="envelope-pocket-right"></div>
+            <div class="envelope-pocket-bottom"></div>
+          </div>
+          <div class="envelope-card">
+            <span class="text-[10px] uppercase tracking-[0.22em] text-[#8b1226] font-semibold">Dear <span data-bind="partnerName">Naisylaaa</span></span>
+            <h2 class="font-script text-4xl text-[#4a0817] my-1" data-bind="occasionTitle">spesial gift for you</h2>
+            <p class="font-serif-editorial italic text-xs text-[#6e454b]" data-bind="specialDate">28 oktober</p>
+          </div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">♥</div>
+        </div>
+      </div>
+
+      <p id="tap-hint" class="mt-8 font-serif-editorial italic text-lg text-[#f0d78c] tracking-wide animate-pulse transition-opacity duration-500">
+        tap to lanjut
+      </p>
+
+      <button id="btn-to-story" type="button" class="mt-9 hidden opacity-0 translate-y-4 transition-all duration-700 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#6d1025] via-[#4a0817] to-[#3a0511] text-[#f6efe4] border border-[#d4af37]/60 font-serif-editorial font-semibold text-sm tracking-[0.18em] uppercase shadow-2xl hover:scale-105 hover:border-[#f0d78c] hover:shadow-[#8b1226]/40">
+        Tap For Surprise
+      </button>
+    </div>
+  </section>
+
+  <!-- STAGE 2: ALL PAGES IN ONE CONTINUOUS SCROLLABLE STORY -->
+  <main id="stage-story" class="stage">
+    <div class="w-full max-w-4xl mx-auto pt-20 pb-24 px-4 sm:px-8 space-y-24 sm:space-y-32">
+
+      <!-- Intro Banner + Live Relationship Timer & Virtual Hug -->
+      <header class="story-section text-center max-w-3xl mx-auto">
+        <p class="uppercase tracking-[0.28em] text-xs text-[#f0d78c] mb-2">Dear <span data-bind="partnerName">Naisylaaa</span></p>
+        <h2 class="font-script text-5xl sm:text-7xl text-[#f6efe4] drop-shadow-md" data-bind="occasionTitle">spesial gift for you</h2>
+        <p class="font-serif-editorial italic text-base sm:text-lg text-[#f6efe4]/80 mt-3">Gulir perlahan ke bawah untuk membaca setiap halaman kenangan yang aku siapkan untukmu ↓</p>
+
+        <!-- Live Relationship Timer -->
+        <div class="mt-8 bg-[#24040b]/70 backdrop-blur-md border border-[#d4af37]/35 rounded-2xl p-4 sm:p-5 shadow-2xl">
+          <p class="text-[10px] uppercase tracking-[0.25em] text-[#f0d78c] mb-3">Waktu Yang Sudah Kita Lalui Bersama</p>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 text-center">
+            <div class="bg-black/30 rounded-xl py-2 px-1 border border-white/10">
+              <div id="timer-years" class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#f6efe4]">0</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#f0d78c]/80">Tahun</div>
+            </div>
+            <div class="bg-black/30 rounded-xl py-2 px-1 border border-white/10">
+              <div id="timer-months" class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#f6efe4]">0</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#f0d78c]/80">Bulan</div>
+            </div>
+            <div class="bg-black/30 rounded-xl py-2 px-1 border border-white/10">
+              <div id="timer-days" class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#f6efe4]">0</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#f0d78c]/80">Hari</div>
+            </div>
+            <div class="bg-black/30 rounded-xl py-2 px-1 border border-white/10">
+              <div id="timer-hours" class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#f6efe4]">00</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#f0d78c]/80">Jam</div>
+            </div>
+            <div class="bg-black/30 rounded-xl py-2 px-1 border border-white/10">
+              <div id="timer-mins" class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#f6efe4]">00</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#f0d78c]/80">Menit</div>
+            </div>
+            <div class="bg-black/30 rounded-xl py-2 px-1 border border-white/10">
+              <div id="timer-secs" class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#f0d78c]">00</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#f0d78c]/80">Detik</div>
+            </div>
+          </div>
+
+          <!-- Virtual Hug + Random Love Reason Controls -->
+          <div class="mt-5 pt-5 border-t border-[#d4af37]/20 flex flex-wrap items-center justify-center gap-3.5">
+            <button id="btn-virtual-hug" type="button" onclick="sendVirtualHug()" class="group px-6 py-2.5 rounded-full bg-gradient-to-r from-[#5a0b1a] via-[#7a1022] to-[#4a0817] border border-[#d4af37]/75 font-serif-editorial text-[15px] font-semibold tracking-wide text-[#f6efe4] shadow-[0_10px_28px_rgba(212,175,55,0.18)] hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(212,175,55,0.28)] active:scale-95 transition-all duration-300 flex items-center gap-2.5">
+              <span class="text-[#f4c2c2] group-hover:scale-125 transition-transform duration-300">♥</span>
+              <span>click this if u want to hug me and miss me</span>
+              <span id="hug-count-badge" class="min-w-[24px] px-2 py-0.5 rounded-full bg-[#24040b]/65 border border-[#d4af37]/45 text-xs font-bold text-[#f0d78c] transition-transform duration-300">0</span>
+            </button>
+            <button type="button" onclick="showRandomReason()" class="group px-6 py-2.5 rounded-full bg-[#faf4e8] text-[#4a0817] border border-[#d4af37]/80 font-serif-editorial italic text-[15px] font-bold tracking-wide shadow-[0_10px_28px_rgba(0,0,0,0.28)] hover:-translate-y-0.5 hover:bg-[#f5ebd6] active:scale-95 transition-all duration-300 flex items-center gap-2">
+              <span class="text-[#b8860b] not-italic group-hover:rotate-45 transition-transform duration-300">✦</span>
+              <span>Alasan Aku Sayang Kamu</span>
+            </button>
+          </div>
+          <div id="love-reason-box" class="hidden mt-4 px-5 py-3.5 rounded-2xl bg-[#faf4e8] text-[#4a0817] font-serif-editorial italic text-base sm:text-lg border border-[#d4af37]/70 shadow-lg"></div>
+        </div>
+      </header>
+
+      <!-- CHAPTER 1: JOURNEY (POLAROID & PHOTOSTRIP GALLERY) -->
+      <section class="story-section">
+        <div class="mb-8 text-center sm:text-left">
+          <p class="uppercase tracking-[0.22em] text-[11px] text-[#f0d78c]">Chapter 01 — A Few Moments Worth Keeping</p>
+          <h3 class="font-script text-5xl text-[#f6efe4]">Our Journey</h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Scattered Polaroids (In-Place 3D Flip) -->
+          <div class="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-6">
+            <div class="journey-flip-card -rotate-3" onclick="toggleJourneyCard(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleJourneyCard(this);}">
+              <div class="flip-card-inner">
+                <div class="flip-face polaroid">
+                  <div class="relative"><img decoding="async" src="assets/images/first-double-date.jpg" class="w-full h-40 object-cover rounded-sm" alt="first double date" /><span class="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-[#24040b]/80 border border-[#d4af37]/75 text-[#f0d78c] text-[10px] font-serif-editorial font-bold flex items-center justify-center shadow">1</span></div>
+                  <p class="font-handwriting text-[15px] sm:text-base leading-tight text-center mt-2">first double date</p>
+                </div>
+                <div class="flip-face-back lined-paper rounded p-3.5 sm:p-4 flex flex-col justify-between border border-[#d4af37]/60 shadow-2xl">
+                  <div class="overflow-y-auto pr-0.5">
+                    <div class="flex items-center justify-between border-b border-[#8b1226]/20 pb-1 mb-1.5">
+                      <span class="text-[9px] uppercase tracking-[0.16em] text-[#8b1226] font-semibold">Memory 01</span>
+                      <span class="text-[9px] text-[#8b1226]/70">♥</span>
+                    </div>
+                    <h4 class="font-handwriting text-lg sm:text-xl text-[#4a0817] leading-tight mb-1">first double date</h4>
+                    <p class="text-[10px] sm:text-[10.5px] leading-snug text-[#2c1317]">moment ini moment pertama kita double date dan gatau kenapa di moment ini seru + sedii banget, mungkin karena baru meet lagi kali yaa? hehe, but at least i'm so happy with this moment!!</p>
+                  </div>
+                  <p class="text-[9px] uppercase tracking-widest text-[#8b1226]/75 text-right mt-2">↻ Ketuk untuk balik</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="journey-flip-card rotate-2" onclick="toggleJourneyCard(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleJourneyCard(this);}">
+              <div class="flip-card-inner">
+                <div class="flip-face polaroid">
+                  <div class="relative"><img decoding="async" src="assets/images/second-meet-moment.jpg" class="w-full h-40 object-cover rounded-sm" alt="the second's meet moment" /><span class="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-[#24040b]/80 border border-[#d4af37]/75 text-[#f0d78c] text-[10px] font-serif-editorial font-bold flex items-center justify-center shadow">2</span></div>
+                  <p class="font-handwriting text-[15px] sm:text-base leading-tight text-center mt-2">the second's meet moment</p>
+                </div>
+                <div class="flip-face-back lined-paper rounded p-3.5 sm:p-4 flex flex-col justify-between border border-[#d4af37]/60 shadow-2xl">
+                  <div class="overflow-y-auto pr-0.5">
+                    <div class="flex items-center justify-between border-b border-[#8b1226]/20 pb-1 mb-1.5">
+                      <span class="text-[9px] uppercase tracking-[0.16em] text-[#8b1226] font-semibold">Memory 02</span>
+                      <span class="text-[9px] text-[#8b1226]/70">♥</span>
+                    </div>
+                    <h4 class="font-handwriting text-lg sm:text-xl text-[#4a0817] leading-tight mb-1">the second's meet moment</h4>
+                    <p class="text-[10px] sm:text-[10.5px] leading-snug text-[#2c1317]">di foto ini, kali keduanya kita ketemu, walaupun cuma ketemu di indomaret, tapiii rasanya terlalu spesial buat di inget, kaya memorable bangett, i love this moment so much</p>
+                  </div>
+                  <p class="text-[9px] uppercase tracking-widest text-[#8b1226]/75 text-right mt-2">↻ Ketuk untuk balik</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="journey-flip-card -rotate-2" onclick="toggleJourneyCard(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleJourneyCard(this);}">
+              <div class="flip-card-inner">
+                <div class="flip-face polaroid">
+                  <div class="relative"><img decoding="async" src="assets/images/bioskop-date-moment.jpg" class="w-full h-40 object-cover rounded-sm" alt="bioskop date moment" /><span class="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-[#24040b]/80 border border-[#d4af37]/75 text-[#f0d78c] text-[10px] font-serif-editorial font-bold flex items-center justify-center shadow">3</span></div>
+                  <p class="font-handwriting text-[15px] sm:text-base leading-tight text-center mt-2">bioskop date moment</p>
+                </div>
+                <div class="flip-face-back lined-paper rounded p-3.5 sm:p-4 flex flex-col justify-between border border-[#d4af37]/60 shadow-2xl">
+                  <div class="overflow-y-auto pr-0.5">
+                    <div class="flex items-center justify-between border-b border-[#8b1226]/20 pb-1 mb-1.5">
+                      <span class="text-[9px] uppercase tracking-[0.16em] text-[#8b1226] font-semibold">Memory 03</span>
+                      <span class="text-[9px] text-[#8b1226]/70">♥</span>
+                    </div>
+                    <h4 class="font-handwriting text-lg sm:text-xl text-[#4a0817] leading-tight mb-1">bioskop date moment</h4>
+                    <p class="text-[10px] sm:text-[10.5px] leading-snug text-[#2c1317]">foto ini... bener bener berkesan bagi kita berdua, this moment so soOoww spesial for us!</p>
+                  </div>
+                  <p class="text-[9px] uppercase tracking-widest text-[#8b1226]/75 text-right mt-2">↻ Ketuk untuk balik</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="journey-flip-card rotate-3" onclick="toggleJourneyCard(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleJourneyCard(this);}">
+              <div class="flip-card-inner">
+                <div class="flip-face polaroid">
+                  <div class="relative"><img decoding="async" src="assets/images/second-flower.jpg" class="w-full h-40 object-cover rounded-sm" alt="the second's flower" /><span class="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-[#24040b]/80 border border-[#d4af37]/75 text-[#f0d78c] text-[10px] font-serif-editorial font-bold flex items-center justify-center shadow">4</span></div>
+                  <p class="font-handwriting text-[15px] sm:text-base leading-tight text-center mt-2">the second's flower</p>
+                </div>
+                <div class="flip-face-back lined-paper rounded p-3.5 sm:p-4 flex flex-col justify-between border border-[#d4af37]/60 shadow-2xl">
+                  <div class="overflow-y-auto pr-0.5">
+                    <div class="flex items-center justify-between border-b border-[#8b1226]/20 pb-1 mb-1.5">
+                      <span class="text-[9px] uppercase tracking-[0.16em] text-[#8b1226] font-semibold">Memory 04</span>
+                      <span class="text-[9px] text-[#8b1226]/70">♥</span>
+                    </div>
+                    <h4 class="font-handwriting text-lg sm:text-xl text-[#4a0817] leading-tight mb-1">the second's flower</h4>
+                    <p class="text-[10px] sm:text-[10.5px] leading-snug text-[#2c1317]">di moment ini, kali keduanya naii dapetin first flower dari aku (ka rangga) she's so happy btw hehe</p>
+                  </div>
+                  <p class="text-[9px] uppercase tracking-widest text-[#8b1226]/75 text-right mt-2">↻ Ketuk untuk balik</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-2 sm:col-span-3 flex justify-center pt-2">
+              <div class="journey-flip-card -rotate-1 max-w-md w-full" onclick="toggleJourneyCard(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleJourneyCard(this);}">
+                <div class="flip-card-inner">
+                  <div class="flip-face polaroid flex flex-col sm:flex-row gap-4 items-center p-4">
+                    <div class="relative w-full sm:w-44 shrink-0"><img decoding="async" src="assets/images/warkop-date.webp" class="w-full h-36 object-cover rounded-sm" alt="warkop date hehe" /><span class="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-[#24040b]/80 border border-[#d4af37]/75 text-[#f0d78c] text-[10px] font-serif-editorial font-bold flex items-center justify-center shadow">5</span></div>
+                    <div class="text-left">
+                      <span class="text-[10px] uppercase tracking-widest text-[#8b1226] font-semibold">Highlight Memory</span>
+                      <h4 class="font-serif-editorial font-bold text-lg sm:text-xl mt-1 leading-tight">warkop date hehe</h4>
+                      <p class="text-xs text-[#6e454b] mt-1 leading-relaxed">Ketuk foto mana saja untuk membalik kartu dan membaca cerita di baliknya.</p>
+                    </div>
+                  </div>
+                  <div class="flip-face-back lined-paper rounded p-5 flex flex-col justify-between border border-[#d4af37]/60 shadow-2xl">
+                    <div class="overflow-y-auto pr-0.5">
+                      <div class="flex items-center justify-between border-b border-[#8b1226]/20 pb-1.5 mb-2">
+                        <span class="text-[10px] uppercase tracking-[0.18em] text-[#8b1226] font-semibold">Highlight • Memory 05</span>
+                        <span class="px-2 py-0.5 rounded border border-[#8b1226]/40 text-[9px] uppercase tracking-widest text-[#8b1226]">Keepsake</span>
+                      </div>
+                      <h4 class="font-handwriting text-xl sm:text-2xl text-[#4a0817] leading-tight mb-1">warkop date hehe</h4>
+                      <p class="text-[11px] sm:text-xs leading-snug text-[#2c1317]">di moment ini kita sederhana bangett shibal, cuma duduk di warkop tapi gatau kenapa happy banget omgg</p>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest text-[#8b1226]/75 text-right mt-2">↻ Ketuk untuk kembali</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Frame Photostrip + Polka Dot Accent (In-Place 3D Flip) -->
+          <div class="lg:col-span-3 flex justify-center">
+            <div class="journey-flip-card rotate-2" onclick="toggleJourneyCard(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleJourneyCard(this);}">
+              <div class="flip-card-inner">
+                <div class="flip-face flex shadow-2xl rounded-md overflow-hidden border-4 border-[#fcfaf5] bg-[#fcfaf5]">
+                  <div class="flex flex-col gap-2 p-2 bg-[#fcfaf5] w-32">
+                    <img decoding="async" src="assets/images/strip-1.jpg" class="w-full h-20 object-cover" alt="Strip 1" />
+                    <img decoding="async" src="assets/images/strip-2.jpg" class="w-full h-20 object-cover" alt="Strip 2" />
+                    <img decoding="async" src="assets/images/strip-3.jpg" class="w-full h-20 object-cover" alt="Strip 3" />
+                    <img decoding="async" src="assets/images/strip-4.jpg" class="w-full h-20 object-cover" alt="Strip 4" />
+                    <p class="font-handwriting text-center text-xs text-[#4a0817] font-semibold">Our Photobooth ♥</p>
+                  </div>
+                  <div class="polka-strip w-8"></div>
+                </div>
+                <div class="flip-face-back lined-paper rounded-md p-4 flex flex-col justify-between border-2 border-[#d4af37]/60 shadow-2xl">
+                  <div class="overflow-y-auto pr-0.5">
+                    <div class="flex items-center justify-between border-b border-[#8b1226]/20 pb-1.5 mb-2">
+                      <span class="text-[9px] uppercase tracking-[0.16em] text-[#8b1226] font-semibold">Photobooth</span>
+                      <span class="text-[9px] text-[#8b1226]/70">4 Frames</span>
+                    </div>
+                    <h4 class="font-handwriting text-xl text-[#4a0817] leading-tight mb-1.5">Our Photobooth ♥</h4>
+                    <p class="text-[10px] sm:text-[10.5px] leading-snug text-[#2c1317]">karenaa kita belum pernah photobooth karena banyaaaaa banget kendalanya, so akuu (ka rangga) bikinin our digital photobooth in hereee, sooowww we are have photobooth frame in heree gaisss hehe, gimana, bagus kan gaisss? oiyaaa jelas, buatan siapa dulu dong, bos mafia kiplii gitu lohh mwehehehe... hope u like this sayanggg!!</p>
+                  </div>
+                  <p class="text-[9px] uppercase tracking-widest text-[#8b1226]/75 text-right mt-2">↻ Ketuk untuk kembali</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: MOMENT (A LITTLE LETTER FOR YOU) -->
+      <section id="chapter-moment" class="story-section">
+        <div class="mb-8 text-center sm:text-left">
+          <p class="uppercase tracking-[0.22em] text-[11px] text-[#f0d78c]">Chapter 02 — A Little Letter For You</p>
+          <h3 class="font-script text-5xl text-[#f6efe4]" data-bind="partnerName">Naisylaaa</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Lined Vintage Letter Paper -->
+          <div class="md:col-span-7 lined-paper rounded-md p-6 sm:p-8 relative -rotate-1">
+            <div class="absolute -top-4 right-6 w-10 h-10 rounded-full bg-[#8b1226] border-2 border-[#d4af37] flex items-center justify-center text-[#f0d78c] shadow-lg">♥</div>
+            <p class="font-handwriting text-2xl text-[#8b1226] mb-3">Dear <span data-bind="partnerName">Naisylaaa</span>,</p>
+            <p id="letter-body-display" class="font-serif-editorial text-base sm:text-lg text-[#2c1317] whitespace-pre-line">
+halaawww sayanggg, eitssss sebelum kamu baca teksnya, coba play dulu lagunya di bawah sayang, 1.. 2.. 3.. okeee, kalo sudaa kamu play, silahkan lanjutin bacanya yaww
+
+wahh kamu udaa scroll sampe sini aja yaa, web ini akuu bikin buat kamuu sayangg, spesial for u babeee!! di bagian atas yang kamu liat tadi, ituu hari yang kita lewatin bareng bareng sayangg, ga kerasa yaa? hehe 
+
+terus juga akuu selipin beberapa foto yang aku anggap berarti buat kita sayangg, yaa walaupun masi ada banyaa lagi foto foto yang berarti buat kita, tapi akuu cuma post beberapa aja, karena kalo semuanyaa, bisa meledakkkk duar duar nanti hp aku..
+
+terus akuu juga mau bilang, i love u same like before, nothing gonna change my love for u sayangg (asikk uda kaya lagu aja tuu) tapii seriuss, honestly even i have a losing spark to u, but my love to u never gonna change sayangg, trust me okayy? don't worry, i'm here, i'm always here for u
+
+kamu liat kan tadi, udaa berapa bulan, tahun, bahkan hari yang kita lalui bareng bareng, and itu semua ga mudah, banya banget rintangan yang gedebag gedebugnya kan, udaa hampir bonyok kaya di tonjokin Mike Tyson (legenda boxing), but look at us right now, we're still together right? and aku harap kita bisa kuat ngelaluin semua tantangannya bareng bareng sayang, let's fix our problem together sayangg, and i wanna say sorry to u sayangg for the mistake i've ever made to u till now, and semua kesalahan kamu juga udaa aku maafin semuanya ko sayangg, don't worry okayyy!!
+
+so kayanya itu ajaa dehh yang mau aku sampein disini, silahkan lanjutin lagi ajaa liat liat webnya yaa sayangg, hope u enjoy it and u like this project i made for u sayangg, loveee u sayangg🤍🤍
+            </p>
+            <div class="mt-6 flex items-center justify-between border-t border-[#8b1226]/20 pt-3">
+              <span class="font-handwriting text-xl text-[#8b1226]" data-bind="senderName">a special word and paragraph for u babe</span>
+              <button type="button" onclick="toggleGlobalAudio()" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#4a0817] text-[#f6efe4] text-xs hover:bg-[#6d1025] transition">
+                <span>💿</span> <span class="audio-btn-text">Play Musik</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Oval Cameo Frame + Ribbon Bow -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="relative">
+              <div class="text-4xl absolute -top-5 left-1/2 -translate-x-1/2 z-20 drop-shadow">🎀</div>
+              <div class="cameo-frame w-60 h-76 bg-[#24040b]">
+                <img decoding="async" src="assets/images/moment-frame.jpg" alt="Moment Frame" class="w-full h-80 object-cover object-top" />
+              </div>
+            </div>
+            <p class="font-serif-editorial italic text-sm text-[#f0d78c] mt-4 text-center">"Today is about you, and every little thing that makes you, you."</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: PLAYLIST (OUR SOUNDTRACK) -->
+      <section class="story-section">
+        <div class="mb-8 text-center sm:text-left">
+          <p class="uppercase tracking-[0.22em] text-[11px] text-[#f0d78c]">Chapter 03 — Our Soundtrack</p>
+          <h3 class="font-script text-5xl text-[#f6efe4]">Romantic Playlist</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Vinyl Turntable & Tracklist -->
+          <div class="md:col-span-7 bg-[#faf4e8] border border-[#d4af37]/60 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col items-center text-center relative overflow-hidden" style="background-image: radial-gradient(rgba(139, 18, 38, 0.05) 1px, transparent 1px); background-size: 16px 16px;">
+            <!-- Vinyl & Tonearm -->
+            <div class="relative w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center mb-6">
+              <div id="playlist-vinyl" class="w-48 h-48 sm:w-52 sm:h-52 rounded-full flex items-center justify-center shadow-2xl vinyl-spinning vinyl-paused relative" style="background: radial-gradient(circle, #220b0f 0%, #220b0f 33%, #2e1116 34%, #1d080c 36%, #290e13 48%, #1a070b 50%, #290e13 62%, #1a070b 64%, #290e13 76%, #1a070b 78%, #220b0f 100%);">
+                <div class="w-20 h-20 rounded-full bg-[#7a1022] border-2 border-[#d4af37] flex flex-col items-center justify-center relative shadow-inner">
+                  <span class="font-script text-lg text-[#f6efe4] -mt-2 leading-none">For You</span>
+                  <div class="w-3.5 h-3.5 rounded-full bg-[#faf4e8] border border-[#220b0f]/30 mt-1"></div>
+                </div>
+              </div>
+              <!-- Gold Tonearm -->
+              <svg id="playlist-tonearm" viewBox="0 0 80 140" class="w-20 h-36 absolute -top-2 right-0 sm:right-1 pointer-events-none transition-transform duration-500 origin-[54px_20px] drop-shadow-md">
+                <circle cx="54" cy="20" r="14" fill="#d4af37" stroke="#8b6914" stroke-width="2" />
+                <path d="M54 20 L54 68 L48 102" fill="none" stroke="#e9cf7c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="40" y="100" width="14" height="20" rx="3" transform="rotate(8 47 110)" fill="#6b0f1e" stroke="#d4af37" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <!-- Now Spinning Pill -->
+            <span class="inline-block px-4 py-1 rounded-full bg-[#f4ebd9] border border-[#d4af37]/70 text-[11px] uppercase tracking-[0.22em] text-[#7a2835] font-medium mb-3">
+              Now Spinning
+            </span>
+
+            <!-- Active Track Title & Note -->
+            <h4 id="current-track-title" class="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#4a0817] leading-tight">Keep You Safe</h4>
+            <p id="current-track-note" class="font-serif-editorial italic text-sm text-[#7a2835] mt-1 mb-6">Lagu Pilihan Spesial — Keep You Safe</p>
+
+            <!-- Tracklist Pills -->
+            <div class="w-full max-w-xs space-y-2.5 mb-7" id="tracklist-container">
+              <button type="button" data-track-idx="0" onclick="selectTrack(0)" class="track-pill w-full py-2 px-5 rounded-full text-sm font-serif-editorial transition border bg-[#4a0817] text-[#f6efe4] border-[#4a0817] shadow-md">
+                01. Keep You Safe
+              </button>
+              <button type="button" data-track-idx="1" onclick="selectTrack(1)" class="track-pill w-full py-2 px-5 rounded-full text-sm font-serif-editorial transition border bg-[#faf4e8] text-[#4a0817] border-[#d4af37] hover:bg-[#f4ebd9]">
+                02. Risk It All
+              </button>
+            </div>
+
+            <!-- Play Button & Status -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <button type="button" onclick="toggleGlobalAudio()" class="px-7 py-2.5 rounded-full bg-[#4a0817] border-2 border-[#d4af37] text-[#f6efe4] font-serif-editorial text-base font-medium hover:bg-[#5d0c1f] transition shadow-lg flex items-center gap-2.5">
+                <span id="playlist-play-icon" class="text-[#d4af37] text-xs">▶</span>
+                <span id="playlist-play-text">Putar Melodi</span>
+              </button>
+              <span id="playlist-status-text" class="font-serif-editorial italic text-sm text-[#7a2835]">Siap diputar</span>
+            </div>
+          </div>
+
+          <!-- Framed Vintage Photos -->
+          <div class="md:col-span-5 grid grid-cols-2 gap-4">
+            <div class="p-2 bg-[#d4af37] rounded-sm shadow-xl rotate-2 hover:rotate-0 transition-transform duration-500">
+              <img decoding="async" src="assets/images/track-photo-1.jpg" class="w-full h-36 object-cover object-[35%_25%]" alt="Track Photo 1" />
+            </div>
+            <div class="p-2 bg-[#d4af37] rounded-sm shadow-xl -rotate-2 mt-6 hover:rotate-0 transition-transform duration-500">
+              <img decoding="async" src="assets/images/track-photo-2.jpg" class="w-full h-36 object-cover object-[35%_20%]" alt="Track Photo 2" />
+            </div>
+            <div class="col-span-2 p-2 bg-[#d4af37] rounded-sm shadow-xl hover:scale-[1.02] transition-transform duration-500">
+              <img decoding="async" src="assets/images/track-photo-3.jpg" class="w-full h-36 object-cover object-top" alt="Track Photo 3" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: GIFT (INTERACTIVE FLIPBOOK + PARTNER REPLY) -->
+      <section class="story-section">
+        <div class="mb-8 text-center sm:text-left">
+          <p class="uppercase tracking-[0.22em] text-[11px] text-[#f0d78c]">Chapter 04 — Scrapbook Flipbook</p>
+          <h3 class="font-script text-5xl text-[#f6efe4]">For Your New Chapter</h3>
+        </div>
+
+        <!-- Spiral Flipbook Spread -->
+        <div class="flipbook-container bg-[#4a0817] border-4 border-[#d4af37]/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+          <!-- Left Page -->
+          <div class="flex-1 bg-[#f6efe4] text-[#2c1317] p-6 sm:p-8 flex flex-col justify-between min-h-[340px]">
+            <div id="flip-page-body" class="flipbook-page-animate">
+              <span id="flip-page-tag" class="text-[10px] uppercase tracking-widest text-[#8b1226] font-semibold">Page 1 of 3</span>
+              <h4 id="flip-left-title" class="font-serif-editorial font-bold text-3xl text-[#4a0817] mt-1">things that make you, you</h4>
+              <div id="flip-left-content" class="mt-4 space-y-2 font-handwriting text-xl text-[#3d171d]">
+                <p>♥ hal random yang kamuuu lakuinn</p>
+                <p>♥ senyumannya kamuuu</p>
+                <p>♥ candaannyaa kamuu</p>
+                <p>♥ yapping dan bawelnya kamu</p>
+                <p>♥ perhatiannya kamu ke akuu</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 mt-6">
+              <button type="button" onclick="changeFlipPage(-1)" class="px-4 py-1.5 rounded-full border border-[#4a0817] text-xs font-semibold hover:bg-[#4a0817] hover:text-white transition">◀ Prev</button>
+              <button type="button" onclick="changeFlipPage(1)" class="px-4 py-1.5 rounded-full bg-[#4a0817] text-[#f6efe4] text-xs font-semibold hover:bg-[#6d1025] transition">Next Page ▶</button>
+            </div>
+          </div>
+
+          <!-- Spiral Rings -->
+          <div class="spiral-rings hidden md:flex bg-[#24040b] py-4">
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            <div class="spiral-ring"></div><div class="spiral-ring"></div>
+          </div>
+
+          <!-- Right Page: Interactive Partner Reply -->
+          <div class="flex-1 bg-[#faf4e8] text-[#2c1317] p-6 sm:p-8 flex flex-col justify-between min-h-[340px]" style="background-image: radial-gradient(rgba(139, 18, 38, 0.05) 1px, transparent 1px); background-size: 16px 16px;">
+            <div>
+              <div class="text-center">
+                <h4 class="font-serif-editorial font-bold text-2xl sm:text-3xl text-[#4a0817]">Tinggalkan Balasan Manismu</h4>
+                <p class="font-serif-editorial italic text-xs sm:text-sm text-[#7a2835] mt-1.5 leading-relaxed">Tulis harapan atau pesan kecil untuk disimpan di halaman ini</p>
+              </div>
+
+              <form id="reply-form" class="mt-5 space-y-3" onsubmit="submitReply(event)">
+                <input id="reply-input" type="text" required placeholder="Tulis pesan manismu di sini..." class="w-full rounded-xl border border-[#d4af37]/70 bg-[#faf4e8]/90 px-4 py-3 text-sm font-serif-editorial text-[#4a0817] placeholder:text-[#9c7278] focus:outline-none focus:ring-2 focus:ring-[#8b1226]" />
+                <button type="submit" class="w-full py-3 rounded-xl bg-[#4a0817] border border-[#d4af37]/40 text-[#f6efe4] font-serif-editorial text-sm font-medium hover:bg-[#5d0c1f] transition shadow-md">
+                  Kirim Pesan
+                </button>
+              </form>
+            </div>
+
+            <div id="replies-list" class="mt-5 space-y-2.5 max-h-40 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- For Last Button (After Chapter 4) -->
+      <div class="story-section text-center pt-2">
+        <button type="button" onclick="openAuthorModal()" class="px-5 py-1.5 rounded-full bg-[#4a0817]/90 border border-[#d4af37]/60 text-xs font-serif-editorial tracking-wide text-[#f0d78c] hover:bg-[#5a0b1a] hover:border-[#d4af37] hover:-translate-y-0.5 transition-all duration-300 shadow-md">
+          for last, click here
+        </button>
+      </div>
+
+      <!-- Footer Replay & Signature -->
+      <footer class="story-section text-center pt-4 space-y-8">
+        <div>
+          <button type="button" onclick="replayEnvelope()" class="px-6 py-2.5 rounded-full border border-[#d4af37]/50 text-xs uppercase tracking-widest text-[#f0d78c] hover:bg-white/10 transition">
+            ↺ Tutup Amplop &amp; Ulangi Dari Awal
+          </button>
+        </div>
+
+        <div class="pt-6 border-t border-[#d4af37]/30 max-w-md mx-auto">
+          <p class="font-script text-4xl text-[#f0d78c]">Forever &amp; Always</p>
+          <p class="text-[10px] uppercase tracking-[0.28em] text-[#f0d78c]/85 mt-1">CREATED WITH LOVE</p>
+          <p class="font-serif-editorial italic text-xs text-[#f6efe4]/75 mt-1.5">this web made by @xyrnggaaa</p>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- CUSTOMIZE MODAL (PREVIEW HELPER) -->
+  <div id="customize-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="modal-card bg-[#24040b] border border-[#d4af37]/50 text-[#f6efe4] max-w-md w-full rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif-editorial text-2xl font-bold text-[#f0d78c]">Edit Konten Preview</h3>
+        <button type="button" onclick="closeCustomize()" class="text-[#f6efe4]/70 hover:text-white">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-[#f0d78c] mb-1">Nama Pasangan</label>
+          <input id="input-partner" type="text" value="Naisylaaa" class="w-full rounded-lg bg-black/40 border border-white/20 px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#f0d78c] mb-1">Judul Amplop</label>
+          <input id="input-occasion" type="text" value="spesial gift for you" class="w-full rounded-lg bg-black/40 border border-white/20 px-3 py-2 text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs text-[#f0d78c] mb-1">Tanggal Spesial</label>
+            <input id="input-date" type="text" value="28 oktober" class="w-full rounded-lg bg-black/40 border border-white/20 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#f0d78c] mb-1">Tanggal Jadian (Timer)</label>
+            <input id="input-start-date" type="date" value="2025-05-28" class="w-full rounded-lg bg-black/40 border border-white/20 px-3 py-2 text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#f0d78c] mb-1">Isi Surat Cinta</label>
+          <textarea id="input-letter" rows="4" class="w-full rounded-lg bg-black/40 border border-white/20 px-3 py-2 text-white"></textarea>
+        </div>
+        <button type="button" onclick="saveCustomize()" class="w-full py-2.5 rounded-full bg-[#d4af37] text-[#24040b] font-semibold uppercase tracking-wider text-xs mt-2">
+          Terapkan ke Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTHOR POPUP MODAL ("for last, click here") -->
+  <div id="author-modal" onclick="if(event.target===this) closeAuthorModal()" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="modal-card relative bg-[#24040b] border-2 border-[#d4af37]/60 text-[#f6efe4] max-w-md w-full rounded-2xl p-6 sm:p-7 shadow-2xl text-center">
+      <button type="button" onclick="closeAuthorModal()" aria-label="Tutup" class="absolute top-3.5 right-4 text-[#f0d78c]/75 hover:text-[#f0d78c] text-lg transition">✕</button>
+
+      <div class="flex justify-center mt-1 mb-4">
+        <div class="p-1.5 rounded-xl bg-[#4a0817]/80 border border-[#d4af37]/50 shadow-lg">
+          <img decoding="async" src="assets/images/rangga-portrait.jpg" alt="Rangga" class="w-44 h-56 object-cover object-top rounded-lg mx-auto" />
+        </div>
+      </div>
+
+      <p class="font-serif-editorial text-sm sm:text-[15px] leading-relaxed text-[#f6efe4]/95 text-center whitespace-pre-line px-1">haii this is me, Rangga, biasanya naii manggil aku Ka Rangga atau Ippii
+selain untuk belajar, aku buat web ini juga khusus untuk Naisylaa, semoga dia bisa suka yaa sama apa yang aku buat hehe, sekian gaisss, thank u so muchh!!</p>
+
+      <div class="mt-5 pt-3 pb-4 border-t border-[#d4af37]/25 flex flex-col items-center justify-center">
+        <p class="font-serif-editorial italic text-xs text-[#f0d78c] tracking-wide">ig : @xyrnggaaa</p>
+      </div>
+
+      <img decoding="async" src="assets/images/rangga-signature.png" alt="Tanda tangan Rangga" class="pointer-events-none select-none w-20 sm:w-24 h-auto absolute bottom-2 right-3 opacity-95" />
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
